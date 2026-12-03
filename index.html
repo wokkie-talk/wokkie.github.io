@@ -1,1 +1,404 @@
-wokkie comin'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wokkie: The WiFi walkie-talkie for kids</title>
+  <meta name="description" content="Wokkie is a WiFi walkie-talkie for kids. They can talk to family and friends on their own, whether that's a brother down the hall or a grandmother overseas, and parents decide who's on the list.">
+  <link rel="canonical" href="https://wokkie.talk/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16131f" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wokkie.talk/">
+  <meta property="og:title" content="Wokkie: The WiFi walkie-talkie for kids">
+  <meta property="og:description" content="A WiFi walkie-talkie that lets kids talk to family and friends on their own, across the house or across an ocean.">
+  <style>
+    :root {
+      --bg: #fff8ef;
+      --surface: #ffffff;
+      --surface-2: #fff1df;
+      --ink: #1f1a2e;
+      --muted: #5d566d;
+      --line: #ecdcc6;
+      --accent: #ff6b2c;
+      --accent-ink: #ffffff;
+      --accent-soft: #ffe1cf;
+      --teal: #12a594;
+      --teal-soft: #d6f3ee;
+      --violet: #6a4cdb;
+      --violet-soft: #e7e1ff;
+      --shadow: 0 1px 2px rgba(31, 26, 46, .06), 0 8px 24px rgba(31, 26, 46, .08);
+      --radius: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16131f;
+        --surface: #211d2e;
+        --surface-2: #1c1828;
+        --ink: #f6f1ea;
+        --muted: #b3abc2;
+        --line: #352f45;
+        --accent: #ff7a40;
+        --accent-ink: #1a0f08;
+        --accent-soft: #3a2419;
+        --teal: #3cc9b6;
+        --teal-soft: #15302d;
+        --violet: #a08cff;
+        --violet-soft: #262043;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+    h1 { font-size: clamp(2.3rem, 6vw, 3.9rem); font-weight: 800; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; }
+    h3 { font-size: 1.2rem; font-weight: 750; }
+    p { margin: 0; }
+    .eyebrow { font-size: .8rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .lede { font-size: 1.15rem; color: var(--muted); max-width: 36em; }
+
+    /* Header */
+    header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
+    header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; font-size: 1.45rem; letter-spacing: -0.03em; }
+    nav.top { display: flex; align-items: center; gap: 26px; font-size: .95rem; font-weight: 650; }
+    nav.top a.link { text-decoration: none; color: var(--muted); }
+    nav.top a.link:hover { color: var(--ink); }
+    @media (max-width: 720px) { nav.top a.link { display: none; } }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 750; font-size: 1rem; text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .btn-sm { min-height: 40px; padding: 0 16px; font-size: .92rem; }
+
+    /* Hero */
+    .hero { padding: 56px 0 72px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); font-size: .88rem; font-weight: 700; margin-bottom: 22px; }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    .hero h1 .hl { color: var(--accent); }
+    .hero .lede { margin-top: 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-art { position: relative; }
+    .hero-art svg { width: 100%; height: auto; }
+    .art-note { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 860px) {
+      .hero { padding: 32px 0 56px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
+      .hero-art { max-width: 440px; margin: 0 auto; width: 100%; }
+    }
+    .wave { animation: wave 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    .wave.w2 { animation-delay: .3s; } .wave.w3 { animation-delay: .6s; }
+    @keyframes wave { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+    section { padding: 80px 0; }
+    section.alt { background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { max-width: 40em; margin-bottom: 40px; }
+    .section-head .lede { margin-top: 14px; }
+
+    /* How it works */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .card .icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; }
+    .card .icon svg { width: 28px; height: 28px; }
+    .card p { color: var(--muted); margin-top: 10px; font-size: 1rem; }
+    .i-orange { background: var(--accent-soft); color: var(--accent); }
+    .i-teal { background: var(--teal-soft); color: var(--teal); }
+    .i-violet { background: var(--violet-soft); color: var(--violet); }
+
+    /* Principles */
+    .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; }
+    @media (max-width: 720px) { .principles { grid-template-columns: 1fr; } }
+    .principle { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-top: 1px solid var(--line); }
+    .principle .check { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; margin-top: 2px; }
+    .principle .check svg { width: 16px; height: 16px; }
+    .principle p { color: var(--muted); font-size: 1rem; margin-top: 4px; }
+
+    /* Alpha */
+    .alpha .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    @media (max-width: 860px) { .alpha .wrap { grid-template-columns: 1fr; } }
+    .expect { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+    .expect li { display: flex; gap: 12px; color: var(--muted); font-size: 1rem; }
+    .expect li strong { color: var(--ink); }
+    .expect li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .55em; border-radius: 3px; background: var(--teal); transform: rotate(45deg); }
+    form.signup { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); display: grid; gap: 16px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-weight: 700; font-size: .95rem; }
+    .field .hint { font-weight: 500; color: var(--muted); }
+    input, select, textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+    textarea { min-height: 96px; resize: vertical; }
+    .form-note { font-size: .85rem; color: var(--muted); }
+    .form-note a { color: var(--violet); }
+
+    /* FAQ */
+    .faq { max-width: 760px; }
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; font-weight: 750; font-size: 1.08rem; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 500; color: var(--accent); transition: transform .2s; }
+    details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    details p { color: var(--muted); padding: 0 0 22px; font-size: 1rem; max-width: 40em; }
+
+    footer.site { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; }
+    footer.site .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+    footer.site .logo { font-size: 1.1rem; color: var(--ink); }
+
+    .logo .wordmark { height: 36px; width: 125px; color: var(--ink); }
+    footer.site .logo .wordmark { height: 26px; width: 90px; }
+    .logo { padding: 4px 0; }
+    .hero-art svg { max-width: 460px; margin: 0 auto; }
+    .float { animation: float 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .float.f2 { animation-delay: -2.5s; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .promise-intro { max-width: 40em; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Wokkie home"><svg class="wordmark" viewBox="-10 -790 3050 880" role="img" aria-label="wokkie"><defs><mask id="m374" maskUnits="userSpaceOnUse" x="-2000" y="-3000" width="8000" height="6000"><rect x="-2000" y="-3000" width="8000" height="6000" fill="#fff"/><path d="M878 -280q38 -46 76 0M1042 -280q38 -46 76 0M888 -190q110 100 220 0" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round"/></mask></defs><path d="M234 10Q207 10 192.5 0.0Q178 -10 171.5 -24.0Q165 -38 161 -48L20 -397Q13 -421 13.5 -437.5Q14 -454 25.5 -465.5Q37 -477 62 -486Q100 -502 124.0 -495.0Q148 -488 160 -454L234 -253L300 -438Q304 -448 311.0 -460.5Q318 -473 332.5 -483.0Q347 -493 372 -493Q399 -493 414.0 -483.0Q429 -473 436.5 -460.0Q444 -447 447 -438L513 -253L583 -442Q597 -479 620.0 -492.0Q643 -505 681 -489Q716 -474 729.0 -452.0Q742 -430 726 -396L585 -48Q581 -37 574.0 -23.0Q567 -9 553.0 0.5Q539 10 514 10Q488 10 474.0 1.5Q460 -7 452.5 -21.0Q445 -35 440 -49L373 -233L307 -49Q300 -31 294.0 -17.5Q288 -4 274.5 3.0Q261 10 234 10Z" fill="currentColor"/><path d="M1727 -127Q1758 -100 1760.0 -75.5Q1762 -51 1733 -19Q1711 4 1694.5 11.0Q1678 18 1662.0 11.5Q1646 5 1625 -14L1467 -152V-66Q1467 -46 1463.5 -29.0Q1460 -12 1444.5 -1.5Q1429 9 1392 9Q1356 9 1340.0 -1.5Q1324 -12 1320.5 -29.5Q1317 -47 1317 -67V-644Q1317 -664 1321.0 -681.0Q1325 -698 1341.0 -708.5Q1357 -719 1393 -719Q1429 -719 1444.5 -708.5Q1460 -698 1463.5 -680.5Q1467 -663 1467 -643V-341L1579 -449Q1599 -468 1616.5 -475.0Q1634 -482 1651.0 -476.0Q1668 -470 1687 -449Q1719 -414 1718.0 -392.5Q1717 -371 1687 -341L1579 -243Z" fill="currentColor"/><path d="M2226 -127Q2257 -100 2259.0 -75.5Q2261 -51 2232 -19Q2210 4 2193.5 11.0Q2177 18 2161.0 11.5Q2145 5 2124 -14L1966 -152V-66Q1966 -46 1962.5 -29.0Q1959 -12 1943.5 -1.5Q1928 9 1891 9Q1855 9 1839.0 -1.5Q1823 -12 1819.5 -29.5Q1816 -47 1816 -67V-644Q1816 -664 1820.0 -681.0Q1824 -698 1840.0 -708.5Q1856 -719 1892 -719Q1928 -719 1943.5 -708.5Q1959 -698 1962.5 -680.5Q1966 -663 1966 -643V-341L2078 -449Q2098 -468 2115.5 -475.0Q2133 -482 2150.0 -476.0Q2167 -470 2186 -449Q2218 -414 2217.0 -392.5Q2216 -371 2186 -341L2078 -243Z" fill="currentColor"/><path d="M2392 9Q2355 9 2339.5 -1.5Q2324 -12 2320.5 -29.5Q2317 -47 2317 -66V-415Q2317 -435 2320.5 -452.0Q2324 -469 2340.0 -479.5Q2356 -490 2393 -490Q2429 -490 2444.5 -479.0Q2460 -468 2463.5 -451.0Q2467 -434 2467 -413V-65Q2467 -46 2463.5 -28.5Q2460 -11 2444.5 -1.0Q2429 9 2392 9Z" fill="currentColor"/><path d="M2346 -627A62 62 0 0 1 2438 -627M2281 -686A150 150 0 0 1 2503 -686" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round"/><path d="M2797 18Q2727 18 2676.5 -5.0Q2626 -28 2594.0 -65.5Q2562 -103 2546.5 -149.0Q2531 -195 2531 -241Q2531 -316 2565.0 -374.0Q2599 -432 2659.0 -465.5Q2719 -499 2797 -499Q2855 -499 2897.5 -480.5Q2940 -462 2967.5 -432.5Q2995 -403 3008.5 -369.0Q3022 -335 3022 -304Q3022 -249 2995.5 -222.5Q2969 -196 2928 -196H2690Q2692 -170 2708.5 -152.0Q2725 -134 2750.0 -124.0Q2775 -114 2803 -114Q2827 -114 2845.0 -116.5Q2863 -119 2876.0 -123.5Q2889 -128 2900.0 -132.5Q2911 -137 2919.5 -140.0Q2928 -143 2936 -144Q2951 -145 2963.5 -135.5Q2976 -126 2986 -107Q2993 -96 2995.5 -86.0Q2998 -76 2998 -66Q2998 -42 2973.5 -23.0Q2949 -4 2904.5 7.0Q2860 18 2797 18ZM2690 -278H2848Q2864 -278 2871.5 -283.5Q2879 -289 2879 -305Q2879 -323 2868.0 -336.5Q2857 -350 2838.5 -357.5Q2820 -365 2796 -365Q2765 -365 2741.0 -353.0Q2717 -341 2703.5 -321.0Q2690 -301 2690 -278Z" fill="currentColor"/><g mask="url(#m374)"><path d="M1000 17Q953 17 906.5 -1.5Q860 -20 822.0 -54.0Q784 -88 762.0 -135.5Q740 -183 740 -241Q740 -295 760.0 -341.5Q780 -388 816.0 -424.0Q852 -460 898.5 -480.5Q945 -501 998 -501Q1070 -501 1128.5 -466.5Q1187 -432 1222.0 -373.0Q1257 -314 1257 -242Q1257 -181 1234.5 -133.5Q1212 -86 1174.5 -52.0Q1137 -18 1091.5 -0.5Q1046 17 1000 17Z" fill="currentColor"/><path d="M956 -43Q859 -1 746 19Q771 -100 816 -153Z" fill="currentColor" stroke="currentColor" stroke-width="26" stroke-linejoin="round"/></g></svg></a>
+      <nav class="top" aria-label="Main">
+        <a class="link" href="#how">How it works</a>
+        <a class="link" href="#privacy">Privacy</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="#pilot">Ask about the pilot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="pill"><span class="dot" aria-hidden="true"></span>Pilot starting soon</span>
+          <h1>The WiFi walkie&#8209;talkie <span class="hl">for kids.</span></h1>
+          <p class="lede">Wokkie lets kids talk to the people they love on their own, whether that's a brother down the hall or a grandmother overseas. There's no phone involved, and nobody else is listening.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#pilot">Ask about the pilot</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 480 380" role="img" aria-label="Illustration of two Wokkies talking to each other">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a55"/><stop offset="1" stop-color="#ff6b2c"/></linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a72ff"/><stop offset="1" stop-color="#6a4cdb"/></linearGradient>
+            </defs>
+            <circle cx="240" cy="200" r="170" fill="var(--accent-soft)"/>
+            <g transform="translate(58 92) rotate(-8 70 110)">
+              <rect x="62" y="-26" width="12" height="40" rx="6" fill="#1f1a2e"/>
+              <rect x="0" y="0" width="140" height="220" rx="36" fill="url(#g1)"/>
+              <rect x="18" y="20" width="104" height="80" rx="16" fill="#fff8ef"/>
+              <circle cx="56" cy="54" r="6" fill="#1f1a2e"/><circle cx="84" cy="54" r="6" fill="#1f1a2e"/>
+              <path d="M56 70q14 10 28 0" stroke="#1f1a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="70" cy="160" r="30" fill="#fff8ef" opacity=".95"/>
+              <circle cx="70" cy="160" r="18" fill="#ffd2bd"/>
+            </g>
+            <g transform="translate(282 112) rotate(7 70 110)">
+              <rect x="62" y="-26" width="12" height="40" rx="6" fill="#1f1a2e"/>
+              <rect x="0" y="0" width="140" height="220" rx="36" fill="url(#g2)"/>
+              <rect x="18" y="20" width="104" height="80" rx="16" fill="#fff8ef"/>
+              <circle cx="56" cy="52" r="6" fill="#1f1a2e"/><circle cx="84" cy="52" r="6" fill="#1f1a2e"/>
+              <ellipse cx="70" cy="74" rx="9" ry="7" fill="#1f1a2e"/>
+              <circle cx="70" cy="160" r="30" fill="#fff8ef" opacity=".95"/>
+              <circle cx="70" cy="160" r="18" fill="#e1daff"/>
+            </g>
+            <g fill="none" stroke="#12a594" stroke-width="7" stroke-linecap="round">
+              <path class="wave" d="M218 150 q12 18 0 36"/>
+              <path class="wave w2" d="M236 136 q22 32 0 64"/>
+              <path class="wave w3" d="M254 122 q32 46 0 92"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Across the house or across an ocean.</h2>
+          <p class="lede">Wokkie runs on WiFi and only ever talks to other Wokkies. Kids don't need a phone or a SIM card to use it.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
+            <h3>Across the house</h3>
+            <p>When two Wokkies are on the same WiFi, they find each other and talk directly, much like walkie-talkies set to the same channel. There's nothing to set up first.</p>
+          </article>
+          <article class="card">
+            <div class="icon i-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></div>
+            <h3>Across an ocean</h3>
+            <p>Over the internet, a Wokkie can reach anyone both families have agreed to, like a cousin in another country or the best friend who moved away.</p>
+          </article>
+          <article class="card">
+            <div class="icon i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div>
+            <h3>Quiet hours</h3>
+            <p>Parents can pick times when Wokkie stays quiet, like during homework or after bedtime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Privacy</p>
+          <h2>Their conversations are their own.</h2>
+          <p class="lede">Wokkie gives kids a bit of independence, and we take that seriously. Here's what we promise parents.</p>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <div><h3>Kids can reach out on their own</h3><p>They can call Grandma or a best friend whenever they like, without asking to borrow a phone.</p></div>
+          </div>
+          <div class="principle">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <div><h3>Voice goes device to device</h3><p>A conversation goes straight from one Wokkie to the other. Calls over the internet are encrypted end to end, which means we can't listen in either.</p></div>
+          </div>
+          <div class="principle">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <div><h3>We don't make recordings</h3><p>Wokkie never records what kids say, so there's nothing saved anywhere that could leak or be shared.</p></div>
+          </div>
+          <div class="principle">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <div><h3>Not a tracker</h3><p>Wokkie has no GPS and doesn't report where your kid is.</p></div>
+          </div>
+          <div class="principle">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <div><h3>Parents approve contacts</h3><p>Before two kids can talk over the internet, a parent in each family has to say yes.</p></div>
+          </div>
+          <div class="principle">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <div><h3>No ads</h3><p>We don't show ads or sell data, and we don't build profiles of kids.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="alt alpha">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Pilot program</p>
+          <h2>Help shape Wokkie.</h2>
+          <p class="lede" style="margin-top:14px">We're starting with a small group of families. You'd use early Wokkies at home and tell us honestly how it's going.</p>
+          <p class="lede" style="margin-top:14px">Pilot units are development kits, so they won't look like the finished product and there will be rough edges. You'll need WiFi at home. We'll check in with you and your kids every so often to hear what's working.</p>
+        </div>
+        <form class="signup" id="signup" novalidate>
+          <h3>Ask about the pilot</h3>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-where">Where you live <span class="hint">(city and country)</span></label>
+            <input id="f-where" name="where" autocomplete="address-level2">
+          </div>
+          <div class="field">
+            <label for="f-kids">Kids' ages <span class="hint">(optional)</span></label>
+            <input id="f-kids" name="kids" placeholder="e.g. 6 and 9">
+          </div>
+          <div class="field">
+            <label for="f-note">Your question or note <span class="hint">(optional)</span></label>
+            <textarea id="f-note" name="note" placeholder="Who would your kids want to talk to?"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send</button>
+          <p class="form-note">This opens your email app with your details filled in, so nothing is stored on this site. You can also email us directly at <a class="js-mail" href="mailto:pilot@wokkie.talk">pilot@wokkie.talk</a>.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2>Things parents ask.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Can I buy a Wokkie?</summary>
+            <p>Not yet. We're running a small pilot first. If you'd like to join it, or just hear when there's news, send us a note.</p>
+          </details>
+          <details>
+            <summary>Who can my kid talk to?</summary>
+            <p>Only other Wokkies. Any Wokkie on the same WiFi can talk to another one directly. Over the internet, kids can only reach contacts that both families have approved.</p>
+          </details>
+          <details>
+            <summary>Is Wokkie a phone?</summary>
+            <p>No. It doesn't have a phone number or a SIM card, and it can't call or text phones.</p>
+          </details>
+          <details>
+            <summary>Can it call emergency services?</summary>
+            <p>No. Wokkie can't dial 911, 112 or any other emergency number. Please don't rely on it in an emergency.</p>
+          </details>
+          <details>
+            <summary>Where does it work?</summary>
+            <p>Anywhere it can join a WiFi network, such as your home or a friend's or grandparent's house.</p>
+          </details>
+          <details>
+            <summary>Does Wokkie record or track anything?</summary>
+            <p>No. It doesn't record conversations, and it doesn't know where it is.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Back to top"><svg class="wordmark" viewBox="-10 -790 3050 880" role="img" aria-label="wokkie"><defs><mask id="m374b" maskUnits="userSpaceOnUse" x="-2000" y="-3000" width="8000" height="6000"><rect x="-2000" y="-3000" width="8000" height="6000" fill="#fff"/><path d="M878 -280q38 -46 76 0M1042 -280q38 -46 76 0M888 -190q110 100 220 0" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round"/></mask></defs><path d="M234 10Q207 10 192.5 0.0Q178 -10 171.5 -24.0Q165 -38 161 -48L20 -397Q13 -421 13.5 -437.5Q14 -454 25.5 -465.5Q37 -477 62 -486Q100 -502 124.0 -495.0Q148 -488 160 -454L234 -253L300 -438Q304 -448 311.0 -460.5Q318 -473 332.5 -483.0Q347 -493 372 -493Q399 -493 414.0 -483.0Q429 -473 436.5 -460.0Q444 -447 447 -438L513 -253L583 -442Q597 -479 620.0 -492.0Q643 -505 681 -489Q716 -474 729.0 -452.0Q742 -430 726 -396L585 -48Q581 -37 574.0 -23.0Q567 -9 553.0 0.5Q539 10 514 10Q488 10 474.0 1.5Q460 -7 452.5 -21.0Q445 -35 440 -49L373 -233L307 -49Q300 -31 294.0 -17.5Q288 -4 274.5 3.0Q261 10 234 10Z" fill="currentColor"/><path d="M1727 -127Q1758 -100 1760.0 -75.5Q1762 -51 1733 -19Q1711 4 1694.5 11.0Q1678 18 1662.0 11.5Q1646 5 1625 -14L1467 -152V-66Q1467 -46 1463.5 -29.0Q1460 -12 1444.5 -1.5Q1429 9 1392 9Q1356 9 1340.0 -1.5Q1324 -12 1320.5 -29.5Q1317 -47 1317 -67V-644Q1317 -664 1321.0 -681.0Q1325 -698 1341.0 -708.5Q1357 -719 1393 -719Q1429 -719 1444.5 -708.5Q1460 -698 1463.5 -680.5Q1467 -663 1467 -643V-341L1579 -449Q1599 -468 1616.5 -475.0Q1634 -482 1651.0 -476.0Q1668 -470 1687 -449Q1719 -414 1718.0 -392.5Q1717 -371 1687 -341L1579 -243Z" fill="currentColor"/><path d="M2226 -127Q2257 -100 2259.0 -75.5Q2261 -51 2232 -19Q2210 4 2193.5 11.0Q2177 18 2161.0 11.5Q2145 5 2124 -14L1966 -152V-66Q1966 -46 1962.5 -29.0Q1959 -12 1943.5 -1.5Q1928 9 1891 9Q1855 9 1839.0 -1.5Q1823 -12 1819.5 -29.5Q1816 -47 1816 -67V-644Q1816 -664 1820.0 -681.0Q1824 -698 1840.0 -708.5Q1856 -719 1892 -719Q1928 -719 1943.5 -708.5Q1959 -698 1962.5 -680.5Q1966 -663 1966 -643V-341L2078 -449Q2098 -468 2115.5 -475.0Q2133 -482 2150.0 -476.0Q2167 -470 2186 -449Q2218 -414 2217.0 -392.5Q2216 -371 2186 -341L2078 -243Z" fill="currentColor"/><path d="M2392 9Q2355 9 2339.5 -1.5Q2324 -12 2320.5 -29.5Q2317 -47 2317 -66V-415Q2317 -435 2320.5 -452.0Q2324 -469 2340.0 -479.5Q2356 -490 2393 -490Q2429 -490 2444.5 -479.0Q2460 -468 2463.5 -451.0Q2467 -434 2467 -413V-65Q2467 -46 2463.5 -28.5Q2460 -11 2444.5 -1.0Q2429 9 2392 9Z" fill="currentColor"/><path d="M2346 -627A62 62 0 0 1 2438 -627M2281 -686A150 150 0 0 1 2503 -686" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round"/><path d="M2797 18Q2727 18 2676.5 -5.0Q2626 -28 2594.0 -65.5Q2562 -103 2546.5 -149.0Q2531 -195 2531 -241Q2531 -316 2565.0 -374.0Q2599 -432 2659.0 -465.5Q2719 -499 2797 -499Q2855 -499 2897.5 -480.5Q2940 -462 2967.5 -432.5Q2995 -403 3008.5 -369.0Q3022 -335 3022 -304Q3022 -249 2995.5 -222.5Q2969 -196 2928 -196H2690Q2692 -170 2708.5 -152.0Q2725 -134 2750.0 -124.0Q2775 -114 2803 -114Q2827 -114 2845.0 -116.5Q2863 -119 2876.0 -123.5Q2889 -128 2900.0 -132.5Q2911 -137 2919.5 -140.0Q2928 -143 2936 -144Q2951 -145 2963.5 -135.5Q2976 -126 2986 -107Q2993 -96 2995.5 -86.0Q2998 -76 2998 -66Q2998 -42 2973.5 -23.0Q2949 -4 2904.5 7.0Q2860 18 2797 18ZM2690 -278H2848Q2864 -278 2871.5 -283.5Q2879 -289 2879 -305Q2879 -323 2868.0 -336.5Q2857 -350 2838.5 -357.5Q2820 -365 2796 -365Q2765 -365 2741.0 -353.0Q2717 -341 2703.5 -321.0Q2690 -301 2690 -278Z" fill="currentColor"/><g mask="url(#m374b)"><path d="M1000 17Q953 17 906.5 -1.5Q860 -20 822.0 -54.0Q784 -88 762.0 -135.5Q740 -183 740 -241Q740 -295 760.0 -341.5Q780 -388 816.0 -424.0Q852 -460 898.5 -480.5Q945 -501 998 -501Q1070 -501 1128.5 -466.5Q1187 -432 1222.0 -373.0Q1257 -314 1257 -242Q1257 -181 1234.5 -133.5Q1212 -86 1174.5 -52.0Q1137 -18 1091.5 -0.5Q1046 17 1000 17Z" fill="currentColor"/><path d="M956 -43Q859 -1 746 19Q771 -100 816 -153Z" fill="currentColor" stroke="currentColor" stroke-width="26" stroke-linejoin="round"/></g></svg></a>
+      <span>&copy; 2026 Wokkie. In development. No cookies or trackers on this site.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Pilot inquiries: no backend. Builds a pre-filled email to the address below.
+    var INQUIRY_EMAIL = "pilot@wokkie.talk";
+    document.querySelectorAll(".js-mail").forEach(function (a) {
+      a.href = "mailto:" + INQUIRY_EMAIL; a.textContent = INQUIRY_EMAIL;
+    });
+    document.getElementById("signup").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target;
+      if (!f.name.value.trim() || !f.email.value.trim() || !f.email.checkValidity()) {
+        if (f.reportValidity) f.reportValidity();
+        return;
+      }
+      var body = [
+        "Name: " + f.name.value.trim(),
+        "Email: " + f.email.value.trim(),
+        "Where: " + (f.where.value.trim() || "-"),
+        "Kids' ages: " + (f.kids.value.trim() || "-"),
+        "",
+        f.note.value.trim()
+      ].join("\n");
+      window.location.href = "mailto:" + INQUIRY_EMAIL +
+        "?subject=" + encodeURIComponent("Wokkie pilot inquiry") +
+        "&body=" + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
