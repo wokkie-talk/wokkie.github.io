@@ -147,6 +147,13 @@
     textarea { min-height: 96px; resize: vertical; }
     .form-note { font-size: .85rem; color: var(--muted); }
     .form-note a { color: var(--violet); }
+    .h-captcha { min-height: 78px; }
+    .form-status { font-weight: 700; margin: 0; }
+    .form-status:empty { display: none; }
+    .form-status.ok { color: var(--teal); }
+    .form-status.err { color: var(--accent); }
+    .form-status a { color: var(--violet); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     /* FAQ */
     .faq { max-width: 760px; }
@@ -303,8 +310,12 @@
           <p class="lede" style="margin-top:14px">We're starting with a small group of families. You'd use early Wokkies at home and tell us honestly how it's going.</p>
           <p class="lede" style="margin-top:14px">Pilot units are development kits, so they won't look like the finished product and there will be rough edges. You'll need WiFi at home. We'll check in with you and your kids every so often to hear what's working.</p>
         </div>
-        <form class="signup" id="signup" novalidate>
+        <form class="signup" id="signup" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <h3>Ask about the pilot</h3>
+          <input type="hidden" name="access_key" value="">
+          <input type="hidden" name="subject" value="Wokkie pilot inquiry">
+          <input type="hidden" name="from_name" value="wokkie.talk">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field">
             <label for="f-name">Your name</label>
             <input id="f-name" name="name" autocomplete="name" required>
@@ -325,8 +336,10 @@
             <label for="f-note">Your question or note <span class="hint">(optional)</span></label>
             <textarea id="f-note" name="note" placeholder="Who would your kids want to talk to?"></textarea>
           </div>
+          <div class="h-captcha" id="f-captcha"></div>
           <button class="btn btn-primary" type="submit">Send</button>
-          <p class="form-note">This opens your email app with your details filled in, so nothing is stored on this site. You can also email us directly at <a class="js-mail" href="mailto:pilot@wokkie.talk">pilot@wokkie.talk</a>.</p>
+          <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+          <p class="form-note">Your message comes straight to our inbox. To keep out spam, the form loads an hCaptcha check once you start filling it in. You can also email us directly at <a class="js-mail" href="mailto:pilot@wokkie.talk">pilot@wokkie.talk</a>.</p>
         </form>
       </div>
     </section>
@@ -370,34 +383,73 @@
   <footer class="site">
     <div class="wrap">
       <a class="logo" href="#top" aria-label="Back to top"><svg class="wordmark" viewBox="-10 -790 3050 880" role="img" aria-label="wokkie"><defs><mask id="m374b" maskUnits="userSpaceOnUse" x="-2000" y="-3000" width="8000" height="6000"><rect x="-2000" y="-3000" width="8000" height="6000" fill="#fff"/><path d="M878 -280q38 -46 76 0M1042 -280q38 -46 76 0M888 -190q110 100 220 0" fill="none" stroke="#000" stroke-width="44" stroke-linecap="round"/></mask></defs><path d="M234 10Q207 10 192.5 0.0Q178 -10 171.5 -24.0Q165 -38 161 -48L20 -397Q13 -421 13.5 -437.5Q14 -454 25.5 -465.5Q37 -477 62 -486Q100 -502 124.0 -495.0Q148 -488 160 -454L234 -253L300 -438Q304 -448 311.0 -460.5Q318 -473 332.5 -483.0Q347 -493 372 -493Q399 -493 414.0 -483.0Q429 -473 436.5 -460.0Q444 -447 447 -438L513 -253L583 -442Q597 -479 620.0 -492.0Q643 -505 681 -489Q716 -474 729.0 -452.0Q742 -430 726 -396L585 -48Q581 -37 574.0 -23.0Q567 -9 553.0 0.5Q539 10 514 10Q488 10 474.0 1.5Q460 -7 452.5 -21.0Q445 -35 440 -49L373 -233L307 -49Q300 -31 294.0 -17.5Q288 -4 274.5 3.0Q261 10 234 10Z" fill="currentColor"/><path d="M1727 -127Q1758 -100 1760.0 -75.5Q1762 -51 1733 -19Q1711 4 1694.5 11.0Q1678 18 1662.0 11.5Q1646 5 1625 -14L1467 -152V-66Q1467 -46 1463.5 -29.0Q1460 -12 1444.5 -1.5Q1429 9 1392 9Q1356 9 1340.0 -1.5Q1324 -12 1320.5 -29.5Q1317 -47 1317 -67V-644Q1317 -664 1321.0 -681.0Q1325 -698 1341.0 -708.5Q1357 -719 1393 -719Q1429 -719 1444.5 -708.5Q1460 -698 1463.5 -680.5Q1467 -663 1467 -643V-341L1579 -449Q1599 -468 1616.5 -475.0Q1634 -482 1651.0 -476.0Q1668 -470 1687 -449Q1719 -414 1718.0 -392.5Q1717 -371 1687 -341L1579 -243Z" fill="currentColor"/><path d="M2226 -127Q2257 -100 2259.0 -75.5Q2261 -51 2232 -19Q2210 4 2193.5 11.0Q2177 18 2161.0 11.5Q2145 5 2124 -14L1966 -152V-66Q1966 -46 1962.5 -29.0Q1959 -12 1943.5 -1.5Q1928 9 1891 9Q1855 9 1839.0 -1.5Q1823 -12 1819.5 -29.5Q1816 -47 1816 -67V-644Q1816 -664 1820.0 -681.0Q1824 -698 1840.0 -708.5Q1856 -719 1892 -719Q1928 -719 1943.5 -708.5Q1959 -698 1962.5 -680.5Q1966 -663 1966 -643V-341L2078 -449Q2098 -468 2115.5 -475.0Q2133 -482 2150.0 -476.0Q2167 -470 2186 -449Q2218 -414 2217.0 -392.5Q2216 -371 2186 -341L2078 -243Z" fill="currentColor"/><path d="M2392 9Q2355 9 2339.5 -1.5Q2324 -12 2320.5 -29.5Q2317 -47 2317 -66V-415Q2317 -435 2320.5 -452.0Q2324 -469 2340.0 -479.5Q2356 -490 2393 -490Q2429 -490 2444.5 -479.0Q2460 -468 2463.5 -451.0Q2467 -434 2467 -413V-65Q2467 -46 2463.5 -28.5Q2460 -11 2444.5 -1.0Q2429 9 2392 9Z" fill="currentColor"/><path d="M2346 -627A62 62 0 0 1 2438 -627M2281 -686A150 150 0 0 1 2503 -686" fill="none" stroke="currentColor" stroke-width="58" stroke-linecap="round"/><path d="M2797 18Q2727 18 2676.5 -5.0Q2626 -28 2594.0 -65.5Q2562 -103 2546.5 -149.0Q2531 -195 2531 -241Q2531 -316 2565.0 -374.0Q2599 -432 2659.0 -465.5Q2719 -499 2797 -499Q2855 -499 2897.5 -480.5Q2940 -462 2967.5 -432.5Q2995 -403 3008.5 -369.0Q3022 -335 3022 -304Q3022 -249 2995.5 -222.5Q2969 -196 2928 -196H2690Q2692 -170 2708.5 -152.0Q2725 -134 2750.0 -124.0Q2775 -114 2803 -114Q2827 -114 2845.0 -116.5Q2863 -119 2876.0 -123.5Q2889 -128 2900.0 -132.5Q2911 -137 2919.5 -140.0Q2928 -143 2936 -144Q2951 -145 2963.5 -135.5Q2976 -126 2986 -107Q2993 -96 2995.5 -86.0Q2998 -76 2998 -66Q2998 -42 2973.5 -23.0Q2949 -4 2904.5 7.0Q2860 18 2797 18ZM2690 -278H2848Q2864 -278 2871.5 -283.5Q2879 -289 2879 -305Q2879 -323 2868.0 -336.5Q2857 -350 2838.5 -357.5Q2820 -365 2796 -365Q2765 -365 2741.0 -353.0Q2717 -341 2703.5 -321.0Q2690 -301 2690 -278Z" fill="currentColor"/><g mask="url(#m374b)"><path d="M1000 17Q953 17 906.5 -1.5Q860 -20 822.0 -54.0Q784 -88 762.0 -135.5Q740 -183 740 -241Q740 -295 760.0 -341.5Q780 -388 816.0 -424.0Q852 -460 898.5 -480.5Q945 -501 998 -501Q1070 -501 1128.5 -466.5Q1187 -432 1222.0 -373.0Q1257 -314 1257 -242Q1257 -181 1234.5 -133.5Q1212 -86 1174.5 -52.0Q1137 -18 1091.5 -0.5Q1046 17 1000 17Z" fill="currentColor"/><path d="M956 -43Q859 -1 746 19Q771 -100 816 -153Z" fill="currentColor" stroke="currentColor" stroke-width="26" stroke-linejoin="round"/></g></svg></a>
-      <span>&copy; 2026 Wokkie. In development. No cookies or trackers on this site.</span>
+      <span>&copy; 2026 Wokkie. All rights reserved.</span>
     </div>
   </footer>
 
   <script>
-    // Pilot inquiries: no backend. Builds a pre-filled email to the address below.
+    // Pilot inquiries go to Web3Forms (delivers to the inbox tied to the access key).
+    // hCaptcha loads only when someone starts using the form, so the page itself makes no third-party requests.
     var INQUIRY_EMAIL = "pilot@wokkie.talk";
+    var WEB3FORMS_KEY = "__WEB3FORMS_KEY__"; // filled in at deploy from the WEB3FORMS_KEY repo secret
+    var HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2"; // Web3Forms shared key (free plan)
+
     document.querySelectorAll(".js-mail").forEach(function (a) {
       a.href = "mailto:" + INQUIRY_EMAIL; a.textContent = INQUIRY_EMAIL;
     });
-    document.getElementById("signup").addEventListener("submit", function (e) {
+
+    var form = document.getElementById("signup");
+    var statusEl = document.getElementById("f-status");
+    var button = form.querySelector("button[type=submit]");
+    form.access_key.value = WEB3FORMS_KEY;
+
+    var captchaId = null, captchaLoading = false;
+    window.onCaptchaReady = function () {
+      captchaId = hcaptcha.render("f-captcha", { sitekey: HCAPTCHA_SITEKEY });
+    };
+    function loadCaptcha() {
+      if (captchaLoading) return;
+      captchaLoading = true;
+      var sc = document.createElement("script");
+      sc.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=onCaptchaReady&recaptchacompat=off";
+      sc.async = true; sc.defer = true;
+      document.head.appendChild(sc);
+    }
+    form.addEventListener("focusin", loadCaptcha);
+    form.addEventListener("pointerdown", loadCaptcha);
+
+    function setStatus(cls, html) { statusEl.className = "form-status " + cls; statusEl.innerHTML = html; }
+    var fallback = ' Please try again, or email us at <a href="mailto:' + INQUIRY_EMAIL + '">' + INQUIRY_EMAIL + '</a>.';
+
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var f = e.target;
-      if (!f.name.value.trim() || !f.email.value.trim() || !f.email.checkValidity()) {
-        if (f.reportValidity) f.reportValidity();
+      if (!form.name.value.trim() || !form.email.value.trim() || !form.email.checkValidity()) {
+        if (form.reportValidity) form.reportValidity();
         return;
       }
-      var body = [
-        "Name: " + f.name.value.trim(),
-        "Email: " + f.email.value.trim(),
-        "Where: " + (f.where.value.trim() || "-"),
-        "Kids' ages: " + (f.kids.value.trim() || "-"),
-        "",
-        f.note.value.trim()
-      ].join("\n");
-      window.location.href = "mailto:" + INQUIRY_EMAIL +
-        "?subject=" + encodeURIComponent("Wokkie pilot inquiry") +
-        "&body=" + encodeURIComponent(body);
+      loadCaptcha();
+      var token = captchaId !== null ? hcaptcha.getResponse(captchaId) : "";
+      if (!token) { setStatus("err", "Please complete the check above the Send button."); return; }
+
+      var data = new FormData(form);
+      data.set("h-captcha-response", token);
+      button.disabled = true;
+      setStatus("", "Sending\u2026");
+      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (res) {
+          if (res.success) {
+            form.reset();
+            setStatus("ok", "Thanks! We got your note and will be in touch.");
+          } else {
+            setStatus("err", "Sorry, that didn't go through." + fallback);
+          }
+        })
+        .catch(function () { setStatus("err", "Sorry, we couldn't reach the server." + fallback); })
+        .finally(function () {
+          button.disabled = false;
+          if (captchaId !== null) hcaptcha.reset(captchaId);
+        });
     });
   </script>
 </body>
